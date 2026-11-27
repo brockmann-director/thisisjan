@@ -17,12 +17,34 @@ concurrency:
 jobs:
   bauen:
     runs-on: ubuntu-latest
+    env:
+      DI_STUDIO_TOKEN: ${{ secrets.DI_STUDIO_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python3 bauen.py
+      # DIs (Director's Interpretations) aus dem privaten Repo DI-Studio holen und verschlüsselt ablegen.
+      # Fehlt der Schlüssel, wird nur die normale Webseite gebaut.
+      - name: DIs holen
+        if: env.DI_STUDIO_TOKEN != ''
+        uses: actions/checkout@v4
+        with:
+          repository: brockmann-director/DI-Studio
+          ref: claude/project-thread-7bvfss
+          token: ${{ secrets.DI_STUDIO_TOKEN }}
+          path: _di
+          sparse-checkout: |
+            published
+            tools
+      - name: DIs verschlüsseln
+        if: env.DI_STUDIO_TOKEN != ''
+        env:
+          DI_PW_DB_TEAM_BAHNHOF: ${{ secrets.DI_PW_DB_TEAM_BAHNHOF }}
+        run: |
+          pip install --quiet cryptography
+          python3 _di/tools/publish_sites.py _di public
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
