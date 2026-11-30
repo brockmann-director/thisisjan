@@ -24,6 +24,11 @@ Die Seite ist fertig und läuft unter https://thisisjan.com (ohne Adobe).
 - MX/E-Mail (hello@thisisjan.com), DMARC, SPF: unverändert lassen.
 - GitHub › Settings › Pages: Custom domain `thisisjan.com`, DNS check erfolgreich (16.11.2026).
 
+## DIs unter /di/ (Passwort)
+- Der Build holt `published/` und `tools/` aus dem privaten Repo DI-Studio, Zweig `main` (Secret `DI_STUDIO_TOKEN`), und verschlüsselt jede DI aus `published/sites.json` mit ihrem Passwort-Secret. `robots.txt` sperrt `/di/`.
+- Live: Deutsche Bahn „Team Bahnhof“ `/di/db-team-bahnhof-54ldd9/` (`DI_PW_DB_TEAM_BAHNHOF`), Geki „Caught on Cam“ `/di/geki-8rdik0/` (`DI_PW_GEKI`, seit 30.11.2026).
+- Neue DI: Secret anlegen und in `.github/workflows/seite.yml` im Schritt „DIs verschlüsseln“ unter `env:` eintragen.
+
 ## Offen
 - „Enforce HTTPS“ in GitHub › Settings › Pages anhaken, falls noch nicht geschehen.
 - Adobe Portfolio kündigen, sobald https://thisisjan.com und www.thisisjan.com die neue Seite zeigen.
