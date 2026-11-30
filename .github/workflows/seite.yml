@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: brockmann-director/DI-Studio
-          ref: claude/project-thread-7bvfss
+          ref: main
           token: ${{ secrets.DI_STUDIO_TOKEN }}
           path: _di
           sparse-checkout: |
@@ -42,6 +42,7 @@ jobs:
         if: env.DI_STUDIO_TOKEN != ''
         env:
           DI_PW_DB_TEAM_BAHNHOF: ${{ secrets.DI_PW_DB_TEAM_BAHNHOF }}
+          DI_PW_GEKI: ${{ secrets.DI_PW_GEKI }}
         run: |
           pip install --quiet cryptography
           python3 _di/tools/publish_sites.py _di public
